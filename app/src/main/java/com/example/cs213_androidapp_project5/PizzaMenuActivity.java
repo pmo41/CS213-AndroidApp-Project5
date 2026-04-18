@@ -1,4 +1,14 @@
 package com.example.cs213_androidapp_project5;
 
-public class PizzaMenuActivity {
+import android.os.Bundle;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class PizzaMenuActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_pizza_menu);
+    }
 }
