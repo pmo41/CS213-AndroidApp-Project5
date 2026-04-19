@@ -1,3 +1,27 @@
 <resources>
-    <string name="app_name">CS213-AndroidApp-Project5</string>
+    <string name="app_name">RU Pizza</string>
+    <string name="main_title">RU Pizza Main Menu</string>
+    <string name="chicago_style">Chicago Style</string>
+    <string name="ny_style">New York Style</string>
+    <string name="deluxe">Deluxe</string>
+    <string name="bbq_chicken">BBQ Chicken</string>
+    <string name="meatzza">Meatzza</string>
+    <string name="build_your_own">Build Your Own</string>
+    <string name="order_pizzas">Order Pizzas</string>
+    <string name="current_order">Current Order</string>
+    <string name="store_orders">Store Orders</string>
+    <string name="pizza_image_desc">Pizza Image</string>
+    <string name="crust_label">Crust:</string>
+    <string name="size_label">Size:</string>
+    <string name="toppings_label">Toppings:</string>
+    <string name="available_toppings">Available Toppings</string>
+    <string name="selected_toppings">Selected Toppings</string>
+    <string name="add_to_order">Add to Order</string>
+    <string name="total_label">Subtotal: $</string>
+    <string name="max_toppings_error">Maximum of 5 toppings allowed for Build Your Own.</string>
+    <string name="topping_already_selected">Topping already selected.</string>
+    <string name="pizza_added_toast">Pizza added to order!</string>
+    <string name="select_topping_hint">Select a topping</string>
+    <string name="add_button">Add</string>
+    <string name="remove_button">Remove</string>
 </resources>
