@@ -21,6 +21,7 @@
         </activity>
         <activity android:name=".PizzaMenuActivity" />
         <activity android:name=".OrderSummaryActivity" />
+        <activity android:name=".StoreOrdersActivity" />
     </application>
 
 </manifest>
