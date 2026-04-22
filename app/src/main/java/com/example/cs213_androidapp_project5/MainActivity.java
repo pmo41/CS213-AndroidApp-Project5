@@ -41,10 +41,9 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // Store Orders Activity not yet implemented, but setting up the button
         btnStoreOrders.setOnClickListener(v -> {
-            // Intent intent = new Intent(this, StoreOrdersActivity.class);
-            // startActivity(intent);
+            Intent intent = new Intent(this, StoreOrdersActivity.class);
+            startActivity(intent);
         });
     }
 
