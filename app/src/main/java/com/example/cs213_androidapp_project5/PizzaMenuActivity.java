@@ -19,6 +19,7 @@ public class PizzaMenuActivity extends AppCompatActivity {
     private PizzaFactory factory;
 
     private TextView pizzaTitleText, crustText, subtotalText;
+    private ImageView pizzaImageView;
     private Spinner sizeSpinner;
     private ListView availableToppingsList, selectedToppingsList;
     private Button btnAddTopping, btnRemoveTopping, btnAddToOrder;
@@ -47,6 +48,7 @@ public class PizzaMenuActivity extends AppCompatActivity {
 
     private void initUI() {
         pizzaTitleText = findViewById(R.id.pizza_title_text);
+        pizzaImageView = findViewById(R.id.pizza_image_view);
         crustText = findViewById(R.id.crust_text);
         subtotalText = findViewById(R.id.subtotal_text);
         sizeSpinner = findViewById(R.id.size_spinner);
@@ -57,6 +59,8 @@ public class PizzaMenuActivity extends AppCompatActivity {
         btnAddToOrder = findViewById(R.id.btn_add_pizza_to_order);
 
         pizzaTitleText.setText(style + " " + type);
+        int imageRes = getIntent().getIntExtra("image", R.drawable.ic_launcher_foreground);
+        pizzaImageView.setImageResource(imageRes);
 
         // Setup Spinner
         ArrayAdapter<Size> sizeAdapter = new ArrayAdapter<>(this,
@@ -105,10 +109,14 @@ public class PizzaMenuActivity extends AppCompatActivity {
 
         availableToppingsList.setAdapter(availableAdapter);
         selectedToppingsList.setAdapter(selectedAdapter);
+        
+        availableToppingsList.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+        selectedToppingsList.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
         if (!type.equals(getString(R.string.build_your_own))) {
-            btnAddTopping.setEnabled(false);
-            btnRemoveTopping.setEnabled(false);
+            findViewById(R.id.available_toppings_label).setVisibility(View.GONE);
+            findViewById(R.id.available_toppings_list).setVisibility(View.GONE);
+            findViewById(R.id.topping_buttons_layout).setVisibility(View.GONE);
         }
 
         btnAddTopping.setOnClickListener(v -> addTopping());
@@ -119,15 +127,20 @@ public class PizzaMenuActivity extends AppCompatActivity {
     private void addTopping() {
         int pos = availableToppingsList.getCheckedItemPosition();
         if (pos == ListView.INVALID_POSITION) {
-            pos = 0; // fallback or toast
+            Toast.makeText(this, "Select a topping to add", Toast.LENGTH_SHORT).show();
+            return;
         }
-        Topping t = availableAdapter.getItem(availableToppingsList.getCheckedItemPosition() != -1 ? availableToppingsList.getCheckedItemPosition() : 0);
+        
         if (pizza.getToppings().size() >= 5) {
             Toast.makeText(this, R.string.max_toppings_error, Toast.LENGTH_SHORT).show();
             return;
         }
-        availableToppings.remove(t);
+
+        Topping t = availableToppings.get(pos);
+        availableToppings.remove(pos);
         pizza.addTopping(t);
+        
+        availableToppingsList.setItemChecked(pos, false);
         availableAdapter.notifyDataSetChanged();
         selectedAdapter.notifyDataSetChanged();
         refreshPrice();
@@ -135,10 +148,16 @@ public class PizzaMenuActivity extends AppCompatActivity {
 
     private void removeTopping() {
         int pos = selectedToppingsList.getCheckedItemPosition();
-        if (pizza.getToppings().isEmpty()) return;
-        Topping t = selectedAdapter.getItem(selectedToppingsList.getCheckedItemPosition() != -1 ? selectedToppingsList.getCheckedItemPosition() : 0);
+        if (pos == ListView.INVALID_POSITION) {
+            Toast.makeText(this, "Select a topping to remove", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Topping t = pizza.getToppings().get(pos);
         pizza.removeTopping(t);
         availableToppings.add(t);
+
+        selectedToppingsList.setItemChecked(pos, false);
         availableAdapter.notifyDataSetChanged();
         selectedAdapter.notifyDataSetChanged();
         refreshPrice();

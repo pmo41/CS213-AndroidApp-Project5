@@ -1,0 +1,187 @@
+CS213 Spring 2026 Project #4 (170 points) Dr. Lily Chang
+Due Date - Thursday, April 9, by 11:59 pm.
+Submission Instruction
+(1) Canvas submission will close at 11:59 pm.
+(2) Zip the entire project folder and submit the zipped file to Canvas. The zip file must include the following
+grading items.
+ Source folder src/main [140 points]
+ java folder, which includes all the source files. Refactor/rename the HelloApplication.java to
+Main.java, and the HelloController.java to MainController.java. The names of the other controllers
+MUST contain the keyword “Controller”, or you will lose 2 points for each violation, i.e., name
+your controllers *Controller.java.
+ resources folder, which includes all FXML files and images. Refactor/rename the hello-view.fxml
+to main-view.fxml. The names of the other view files MUST contain the keyword “view,” or you
+will lose 2 points, i.e., name your view files *view.fxml.
+ JUnit test class for the BuildYourOwn class. [15 points]
+ Class diagram [10 points]
+ Javadoc [5 points]
+(3) Do not wait until the last minute to submit the project, as it takes time to upload the zip file. You are
+responsible for ensuring the project is well-received by the due date and time. You get 0 points if you do
+not have a submission on Canvas. Projects sent through emails or other methods will not be accepted.
+Project Description
+Your team will develop software using JavaFX for RU Pizza to manage the orders. RU Pizza offers two pizza styles:
+Chicago and New York, which have different pie crusts depending on the pizza types. The store offers three specialty
+pizzas: Deluxe, BBQ Chicken, and Meatzza. All specialty pizzas have store-customized crusts and toppings, which
+customers cannot customize. However, customers who want to specify the toppings can order Build Your Own pizzas,
+which allow up to 5 selected toppings. The store employee will be the user who uses the software to take, cancel, and
+place orders. Each order is uniquely identified by a system-generated order number. For simplicity, the system will
+not keep track of order dates or customer information. The store manager has given you the list of requirements below.
+(1) The pizzeria offers Chicago-style and New York-style pizzas in three different sizes: small, medium, or large.
+The pizza crust is different depending on the style and type of pizza. The recipes for each pizza type are detailed
+in the table.
+Pizza Type Chicago-style
+Crust
+
+New York Style
+Crust Toppings Price
+
+Deluxe Deep Dish Brooklyn Sausage, pepperoni, green pepper,
+
+onion, mushroom
+
+Small: $18.99
+Medium: $ 20.99
+Large: $22.99
+
+BBQ
+Chicken Pan Thin BBQ chicken, green pepper,
+provolone, cheddar
+
+Small: $16.99
+Medium: $ 18.99
+Large: $20.99
+
+Meatzza Stuffed Hand-tossed Sausage, pepperoni, beef, ham
+
+Small: $19.99
+Medium: $ 21.99
+Large: $23.99
+
+Build your
+own
+
+Pan Hand-tossed  Customizable, up to 5 toppings
+ Add $1.69 for each topping
+
+Small: $10.99
+Medium: $ 12.99
+Large: $14.99
+
+2 | P a g e
+
+(2) The system shall allow the employee to choose the pizza style, type, and size, but not the crust.
+(3) Upon selecting the pizza style and type, the system shall display the image of the pizza selected, the list of
+toppings that come with the pizza, and the sizes to choose from.
+(4) When the “build your own” pizza is chosen, the system shall display a list of available toppings for customization.
+The store maintains a minimum of 13 toppings every day. The employee shall be able to customize the pizza by
+adding up to 5 toppings or removing the selected toppings.
+(5) The system shall display the total amount dynamically while the employee is adding or removing the toppings
+when ordering build-your-own pizzas. The amount shall be displayed to two decimal places.
+(6) The system shall allow the employee to add multiple pizzas to the same order and remove selected pizzas from
+the order before the employee places the order.
+(7) The employee shall be able to check the details of the current order before placing the order. The order details
+shall include the list of pizzas added, the total amount of the pizzas, the sales tax, and the order total, which is
+the total amount plus sales tax. The tax rate in New Jersey is 6.625%. Each pizza in the order shall include the
+pizza style, crust, toppings, and the pizza's subtotal. All dollar amounts shall be displayed to two decimal places.
+(8) The employee shall be able to remove a pizza or all pizzas from the current order. While removing the pizzas
+from the current order, the system shall dynamically update the total amount, sales tax, and the order total on
+the GUI after the removal.
+(9) The system shall be able to keep track of all the orders placed, including browsing the orders and canceling an
+order. Each order placed shall include a list of pizzas with toppings, and the order total amount shall be displayed
+to two decimal places.
+(10) The system shall be able to export the orders placed and save them in a text file; each order shall include the
+order number, the list of pizzas ordered with the details for each pizza, and the order total amount.
+Project Requirements
+1. Follow the Coding Standard posted under Modules/Week #1 on Canvas. You lose points for violating the rules.
+2. You are required to follow the Academic Integrity Policy. See the Additional Note #14 in the syllabus. If your
+team uses a repository hosted on a public website, you MUST set the repository to private. Setting it to public
+is considered a violation of the academic integrity policy. The consequences of violation of the Academic
+Integrity Policy are: (i) all parties involved receive 0 (zero) on the project, (ii) the violation is reported, and
+(iii) a record of this violation is in your file.
+3. You are NOT ALLOWED to use the System.out (write to terminal) or System.in (read from terminal) in any
+Java class. All reading and writing must be done through the GUIs, or you will lose 3 points for each violation,
+with a maximum of 10 points.
+4. Navigation design. Your software must use a single stage (window) to display different scenes, and include at
+least THREE different “views”, or -5 points for each violation.
+5. GUI design. You must meet the requirements listed below, or you will lose 5 points for each violation.
+ Set the title of the stage/window.
+ Use ComboBox, ListView, and Image Button at least once.
+ Dynamically display the image of the chosen pizza, type, size, crust, the list of toppings, additional toppings,
+and the running total of the pizza while the user is customizing the toppings.
+ A view for the order details before placing it, including the order number, the list of pizzas with the pizza style,
+crust, the list of toppings, subtotal, sales tax, and order total. All dollar amounts must be displayed to 2 decimal
+places.
+ A view for the ordered placed.
+ Save/export the orders to a text file, which shall include the details of every order, consistent with the details
+displayed on the GUI. You will lose 10 points if this is not implemented.
+
+3 | P a g e
+6. MVC design pattern. For each view, you must create an .fxml file and its associated Controller class. For
+example, if you have three .fxml files, you should have three Controller.java files. -5 points if this is not done
+properly.
+7. You MUST implement the Abstract Factory design pattern. The requirements are listed as follows.
+ Create an abstract Pizza class below. You CANNOT add/change the instance variables below, or you will
+lose 2 points for each violation. You must define 4 concrete classes to extend the Pizza class: Deluxe,
+BBQChicken, Meatzza, and BuildYourOwn. -5 points for each subclass not implemented or not used.
+public abstract class Pizza {
+private ArrayList<Topping> toppings; //Topping is a enum class
+private Crust crust; //Crust is a enum class
+private Size size; //Size is a enum class
+public abstract double price(); //polymorphism
+}
+ Create a PizzaFactory interface; you cannot change the code given, or -5 points.
+public interface PizzaFactory {
+Pizza createDeluxe(); //create a Deluxe object and set the toppings/crust
+Pizza createMeatzza();
+Pizza createBBQChicken();
+Pizza createBuildYourOwn();
+}
+ Create 2 concrete classes: ChicagoPizza class and NYPizza class, to implement the PizzaFactory
+interface, -5 points for each class missing.
+public class ChicagoPizza implements PizzaFactory{ }
+public class NYPizza implements PizzaFactory { }
+Their responsibilities are to create the Pizza objects with various crusts and toppings. That is, only “new”
+objects of the subclasses of the Pizza class in these two classes. These two classes only implement the 4
+abstract methods specified in the PizzaFactory interface, nothing else. You cannot add any instance
+variables or any other methods, or you will lose 5 points for each violation.
+ All the Controllers will be the “clients” to use ONLY ChicagoPizza or NYPizza to create a Pizza object.
+For example, the statements below create a Chicago-style Deluxe pizza.
+PizzaFactory pizzaFactory = new ChicagoPizza();
+Pizza pizza = pizzaFactory.createDeluxe(); //create a Chicago-style deluxe pizza
+ You CANNOT use the subclasses Deluxe, BBQChicken, Meatzza and BuildYourOwn as the data types in
+ALL Java classes except the ChicagoPizza class and NYPizza class. -5 points for each violation. You should
+ONLY use the Pizza class as the general data type in all other Java classes for any instance of pizzas, or -5
+points.
+8. Must include an Order class. Whenever an order object is created, the system generates a unique integer as the
+order's serial number. -5 points if the class is not implemented or not used. You cannot add or change instance
+variables; -2 points for each violation.
+public class Order {
+private int number; //order number
+private ArrayList<Pizza> pizzas;
+}
+
+4 | P a g e
+9. Create a JUnit test class for the BuildYourOwn class, a subclass of the Pizza class. Write code to test the
+price() method. Use the Black-Box testing technique to design test cases and ensure the price() method
+behaves correctly for different numbers of toppings and sizes. You must implement at least 5 test cases. The
+JUnit test class and test cases are worth 15 points.
+10. You are required to generate the Javadoc. Your Javadoc must include the documentation for the constructors
+and private and public methods of all Java classes (*.java files). The Javadoc is worth 5 points.
+ NO need to comment Main.java and Launcher.java
+ MUST comment all Controller.java.
+ DO NOT include the *.fxml files when you generate the Javadoc; those are NOT Java source files.
+ Generate the Javadoc in a single folder and include it in your project folder for submission.
+ You are responsible for double-checking your Javadoc after you generate it. The TAs will navigate the Javadoc
+with “index.html.” You will lose 5 points for not including the Javadoc, OR the grader cannot navigate your
+Javadoc through the “index.html.”
+11. Create a Class diagram for this project to document your design. You must include all Java classes you created
+for this project (including all the controller classes). DO NOT include the JavaFX/Java library classes and the
+JUnit test class. Each rectangle includes only the class name and instance variables; NO NEED to include
+the constructors and methods. The class diagram is worth 10 points.
+Functional Testing
+1. You are responsible for thoroughly testing your software and ensuring your software meets the project
+requirements. You will lose 2 points for each incorrect implementation, incorrect amount, or incorrect
+information shown on the GUIs.
+2. Your software must always run in a sane state and should not crash in any circumstances. You must catch all
+Java Exceptions. Your program shall continue to run until the user stops the program execution or closes the
+window. You will lose 2 points for each exception not caught.

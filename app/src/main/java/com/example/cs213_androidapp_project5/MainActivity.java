@@ -56,15 +56,15 @@ public class MainActivity extends AppCompatActivity {
         String chicago = getString(R.string.chicago_style);
         String ny = getString(R.string.ny_style);
 
-        pizzaOptions.add(new PizzaOption(chicago, getString(R.string.deluxe), R.drawable.ic_launcher_foreground));
-        pizzaOptions.add(new PizzaOption(chicago, getString(R.string.bbq_chicken), R.drawable.ic_launcher_foreground));
-        pizzaOptions.add(new PizzaOption(chicago, getString(R.string.meatzza), R.drawable.ic_launcher_foreground));
-        pizzaOptions.add(new PizzaOption(chicago, getString(R.string.build_your_own), R.drawable.ic_launcher_foreground));
+        pizzaOptions.add(new PizzaOption(chicago, getString(R.string.deluxe), R.drawable.chicago_deluxe));
+        pizzaOptions.add(new PizzaOption(chicago, getString(R.string.bbq_chicken), R.drawable.chicago_bbq));
+        pizzaOptions.add(new PizzaOption(chicago, getString(R.string.meatzza), R.drawable.chicago_meatzza));
+        pizzaOptions.add(new PizzaOption(chicago, getString(R.string.build_your_own), R.drawable.chicago_byo));
 
-        pizzaOptions.add(new PizzaOption(ny, getString(R.string.deluxe), R.drawable.ic_launcher_foreground));
-        pizzaOptions.add(new PizzaOption(ny, getString(R.string.bbq_chicken), R.drawable.ic_launcher_foreground));
-        pizzaOptions.add(new PizzaOption(ny, getString(R.string.meatzza), R.drawable.ic_launcher_foreground));
-        pizzaOptions.add(new PizzaOption(ny, getString(R.string.build_your_own), R.drawable.ic_launcher_foreground));
+        pizzaOptions.add(new PizzaOption(ny, getString(R.string.deluxe), R.drawable.ny_deluxe));
+        pizzaOptions.add(new PizzaOption(ny, getString(R.string.bbq_chicken), R.drawable.ny_bbq));
+        pizzaOptions.add(new PizzaOption(ny, getString(R.string.meatzza), R.drawable.ny_meatzzajpg));
+        pizzaOptions.add(new PizzaOption(ny, getString(R.string.build_your_own), R.drawable.ny_byo));
     }
 
     /**
